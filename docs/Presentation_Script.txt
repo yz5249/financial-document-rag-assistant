@@ -1,26 +1,41 @@
-PRESENTATION SCRIPT — roughly 6–8 minutes at a moderate speaking pace.
-Complete names and GitHub URL before recording. Do not claim the synthetic examples are real SEC filings.
+FINANCIAL DOCUMENT RESEARCH ASSISTANT
+Updated presentation script — 12 slides, approximately 6–8 minutes
+Project: https://github.com/yz5249/financial-document-rag-assistant
 
-Slide 1 — Hello everyone. Our project is called AI-Powered Financial Document Research Assistant. We wanted to make financial reports easier to explore, while allowing users to verify the source of each answer.
+SLIDE 1 — FINANCIAL DOCUMENT RESEARCH ASSISTANT
+Hello everyone. Our project is called the AI-Powered Financial Document Research Assistant. We built a working tool for asking questions about SEC annual filings and seeing the evidence behind the answers. This is a prototype, so we will explain both what we tested and what remains unverified.
 
-Slide 2 — Annual 10-K filings can be very long. Financial analysts, researchers, and students may spend substantial time looking for relevant information. A helpful assistant should not only find a sentence, but also make it possible to check the original supporting evidence.
+SLIDE 2 — WHY THIS PROJECT?
+Annual 10-K filings contain important business and risk information, but they can be very long. Reading many pages to find one risk or supporting statement takes time. We wanted a workflow where a user can ask a question and go back to the original document.
 
-Slide 3 — Our proposed solution is a document research workflow. The user uploads a filing, asks a question, receives source-linked passages, and explores relevant risk topics. We also provide a comparison of risk themes across two uploaded documents. These extra features are intended to add value beyond a generic PDF chat interface.
+SLIDE 3 — WHAT WE BUILT
+Our app goes beyond a simple chat-with-PDF demo. It supports document uploading, evidence-linked questions, predefined risk categories, and comparisons between two documents. We focus on traceability: users should be able to inspect the text used to produce an answer.
 
-Slide 4 — Our intended real-world data source is SEC EDGAR, which provides public annual Form 10-K filings. For the reproducible version included with this submission, we use two synthetic files about a fictional company. These demonstrate functionality, but they are not real SEC data. A real-filings evaluation is still a future task.
+SLIDE 4 — DATA & REAL-WORLD TEST
+For a realistic demonstration, we used the Apple 2026 Form 10-K PDF. We also kept clearly labeled fictional Harbor Electronics text examples. Those small files help us test the software offline, but they are not evidence about any actual company.
 
-Slide 5 — First, our system reads PDF, DOCX, HTML, or plain text. It divides the document into overlapping chunks. It then creates TF-IDF text vectors and calculates cosine similarity between the question and each passage. The highest-scoring passages support an extractive answer. The returned citations contain the document and chunk identifiers. This is a retrieval baseline: the optional LLM pathway requires external credentials and was not tested live.
+SLIDE 5 — RAG PIPELINE
+Here is the pipeline. First, the application reads the PDF and extracts the text. It splits the text into overlapping pieces. In generative mode, OpenAI embeddings turn those pieces into vectors. We retrieve the most relevant pieces and give them to GPT-4o mini, which writes an answer with chunk-level citations.
 
-Slide 6 — We implemented structured risk analysis using eight transparent keyword categories, including cybersecurity, supply chain, regulation, and macroeconomic risks. We return matching evidence snippets for review. We also compare which categories are detected across two documents. These are heuristic indicators, not verified statements about a company's actual risk exposure.
+SLIDE 6 — TWO MODES
+There are two operating modes. The offline mode uses TF-IDF retrieval and extracts supporting text. It runs without an API key. The full generative mode uses neural embeddings and GPT-4o mini. This separation helped us test the API and Docker independently of model access and cost.
 
-Slide 7 — The application is implemented in Python using FastAPI. The important endpoints let users upload documents, ask questions, list detected risks, and compare two risk profiles. An interactive interface is available through the automatic Swagger documentation. We also provide a Dockerfile and requirements file, so the service can be run in a container.
+SLIDE 7 — REAL PDF INGESTION
+In our live test, the Apple PDF upload returned HTTP 200. The system extracted 435,271 characters and created 609 text chunks. These are observed processing results, not accuracy scores. They show that the application can handle a much longer real-world filing than our synthetic demo.
 
-Slide 8 — In our synthetic demonstration, we ask the system to find cybersecurity risk statements. The API returns matching text with chunk citations. We then upload the prior-period synthetic example and compare the detected risk categories. The purpose is to show the complete API workflow, rather than to claim an empirical finding about a real company.
+SLIDE 8 — REAL LLM ANSWER
+We then asked the model to identify significant risk themes from Apple’s Form 10-K. It generated an answer discussing macroeconomic, regulatory, and legal risks. It also returned references such as string colon 40, string colon 137, and string colon 192. Those IDs make the evidence accessible, but we have not manually checked every claim against its cited passage.
 
-Slide 9 — We ran eight automated tests and all eight passed. The tests cover ingestion and question answering, missing evidence, risk comparison, and invalid file handling. This verifies that basic API paths work. We have not yet measured retrieval accuracy on authentic company filings, so we do not report performance scores for those documents.
+SLIDE 9 — BEYOND Q&A
+Our additional analysis features are rule-based, not AI risk scoring. They look for eight categories such as cybersecurity, regulation, supply chain, and macroeconomic conditions. Another endpoint compares which themes appear in two uploaded documents. This gives users a structured starting point for further reading.
 
-Slide 10 — There are several limitations. TF-IDF may miss paraphrased questions. Keyword risk categories may contain false positives. Citations reference chunks rather than original pages. The offline mode uses extractive answers; optional LLM mode requires external API credentials and can still hallucinate. These limitations matter when interpreting the results.
+SLIDE 10 — API + DOCKER VERIFIED
+The project uses FastAPI, with interactive API documentation in Swagger. We built the Docker image successfully, and the API inside the Docker container returned HTTP 200 on its health endpoint. The Docker demonstration ran in offline mode, while the real LLM demonstration ran separately on the host Mac.
 
-Slide 11 — The next step is to collect authentic 10-K reports, test our implemented optional semantic embedding and LLM integrations live, and evaluate answers with human-annotated source passages. We also plan to focus risk extraction on Item 1A and improve citation validation.
+SLIDE 11 — LIMITATIONS & NEXT STEPS
+There are important limits. A valid citation ID does not prove the model’s claim is fully supported. We have not measured retrieval recall, factual accuracy, or risk classification precision on an annotated benchmark. In future work, we would test Item 1A passages carefully, add page-level references and persistent storage, and evaluate the system using human-checked questions.
 
-Slide 12 — In conclusion, we implemented a working document retrieval and risk exploration prototype with a reproducible API workflow. Its central strength is making evidence visible. Thank you, and we welcome your questions.
+SLIDE 12 — THANK YOU
+Thank you for listening. Our code, Dockerfile, API tests, and documentation are in the GitHub repository shown here. The main result is a working, reproducible prototype with a real generative demonstration and a separate successful Docker deployment test. We welcome your questions.
+
+Before recording: fill in all team names and course details, and show real API screenshots if possible.

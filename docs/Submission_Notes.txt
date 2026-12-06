@@ -1,0 +1,8 @@
+UPDATED DEC 6 2026
+
+Replace local docs/Final_Project_Report.pdf, docs/Final_Project_Presentation.pptx, docs/Presentation_Script.txt with updated files.
+Add team member names and course section placeholders before submission.
+Observed facts (from user screenshots): Apple 10-K 435271 chars, 609 chunks, POST /ask 200 with cited answer; Docker image built and container /health returned 200; GitHub push main succeeded.
+Not yet validated: citation semantic accuracy, retrieval metrics, risk classification metrics, Docker generative mode, video recording.
+Git update: git add docs && git commit -m "Update final report and presentation with verified tests" && git push origin main
+Never commit API keys or sensitive files.
