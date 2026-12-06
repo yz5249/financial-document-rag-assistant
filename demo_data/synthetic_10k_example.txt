@@ -1,0 +1,11 @@
+SYNTHETIC EDUCATIONAL EXAMPLE — NOT AN ACTUAL SEC 10-K FILING.
+Fictional company: Harbor Electronics Inc. This is illustrative test material, not investment research.
+
+RISK FACTORS
+Cybersecurity risk. Our systems could be disrupted by cybersecurity incidents and data breaches, which may cause service interruptions, reputational damage, and additional costs. We invest in detection, but cannot eliminate all security incidents.
+Supply chain risk. We rely on a limited group of suppliers for critical components. Manufacturing constraints, logistics delays, tariffs, or geopolitical events could increase costs and postpone deliveries.
+Regulatory risk. Changing laws and regulatory requirements may increase compliance costs and expose our operations to litigation.
+Economic conditions. Inflation and changes in interest rates could affect consumer purchasing and financing costs.
+
+FINANCIAL OVERVIEW
+The company has not provided audited financial metrics in this synthetic sample. Do not infer revenue or net income from this document.

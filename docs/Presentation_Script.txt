@@ -1,0 +1,26 @@
+PRESENTATION SCRIPT — roughly 6–8 minutes at a moderate speaking pace.
+Complete names and GitHub URL before recording. Do not claim the synthetic examples are real SEC filings.
+
+Slide 1 — Hello everyone. Our project is called AI-Powered Financial Document Research Assistant. We wanted to make financial reports easier to explore, while allowing users to verify the source of each answer.
+
+Slide 2 — Annual 10-K filings can be very long. Financial analysts, researchers, and students may spend substantial time looking for relevant information. A helpful assistant should not only find a sentence, but also make it possible to check the original supporting evidence.
+
+Slide 3 — Our proposed solution is a document research workflow. The user uploads a filing, asks a question, receives source-linked passages, and explores relevant risk topics. We also provide a comparison of risk themes across two uploaded documents. These extra features are intended to add value beyond a generic PDF chat interface.
+
+Slide 4 — Our intended real-world data source is SEC EDGAR, which provides public annual Form 10-K filings. For the reproducible version included with this submission, we use two synthetic files about a fictional company. These demonstrate functionality, but they are not real SEC data. A real-filings evaluation is still a future task.
+
+Slide 5 — First, our system reads PDF, DOCX, HTML, or plain text. It divides the document into overlapping chunks. It then creates TF-IDF text vectors and calculates cosine similarity between the question and each passage. The highest-scoring passages support an extractive answer. The returned citations contain the document and chunk identifiers. This is a retrieval baseline: the optional LLM pathway requires external credentials and was not tested live.
+
+Slide 6 — We implemented structured risk analysis using eight transparent keyword categories, including cybersecurity, supply chain, regulation, and macroeconomic risks. We return matching evidence snippets for review. We also compare which categories are detected across two documents. These are heuristic indicators, not verified statements about a company's actual risk exposure.
+
+Slide 7 — The application is implemented in Python using FastAPI. The important endpoints let users upload documents, ask questions, list detected risks, and compare two risk profiles. An interactive interface is available through the automatic Swagger documentation. We also provide a Dockerfile and requirements file, so the service can be run in a container.
+
+Slide 8 — In our synthetic demonstration, we ask the system to find cybersecurity risk statements. The API returns matching text with chunk citations. We then upload the prior-period synthetic example and compare the detected risk categories. The purpose is to show the complete API workflow, rather than to claim an empirical finding about a real company.
+
+Slide 9 — We ran eight automated tests and all eight passed. The tests cover ingestion and question answering, missing evidence, risk comparison, and invalid file handling. This verifies that basic API paths work. We have not yet measured retrieval accuracy on authentic company filings, so we do not report performance scores for those documents.
+
+Slide 10 — There are several limitations. TF-IDF may miss paraphrased questions. Keyword risk categories may contain false positives. Citations reference chunks rather than original pages. The offline mode uses extractive answers; optional LLM mode requires external API credentials and can still hallucinate. These limitations matter when interpreting the results.
+
+Slide 11 — The next step is to collect authentic 10-K reports, test our implemented optional semantic embedding and LLM integrations live, and evaluate answers with human-annotated source passages. We also plan to focus risk extraction on Item 1A and improve citation validation.
+
+Slide 12 — In conclusion, we implemented a working document retrieval and risk exploration prototype with a reproducible API workflow. Its central strength is making evidence visible. Thank you, and we welcome your questions.

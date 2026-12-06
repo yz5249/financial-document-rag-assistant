@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.pytest_cache/
+.idea/
+.vscode/
+demo_data/_10-K-2026-As-Filed.pdf
